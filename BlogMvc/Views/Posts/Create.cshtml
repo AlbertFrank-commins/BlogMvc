@@ -1,0 +1,44 @@
+﻿@model BlogMvc.Models.Domain.Post
+
+<div class="post-card mb-4">
+    <h1 class="mb-3">Crear nuevo post</h1>
+
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label asp-for="Titulo" class="form-label text-light"></label>
+            <input asp-for="Titulo" class="form-control bg-dark text-light" />
+            <span asp-validation-for="Titulo" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Contenido" class="form-label text-light"></label>
+            <textarea asp-for="Contenido" rows="8" class="form-control bg-dark text-light"></textarea>
+            <span asp-validation-for="Contenido" class="text-danger"></span>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="Publicado" class="form-check-input" />
+            <label asp-for="Publicado" class="form-check-label text-light"></label>
+        </div>
+
+        <button type="submit" class="btn btn-primary rounded-pill px-4">Crear</button>
+        <a asp-action="Index" class="btn btn-secondary rounded-pill px-4">Cancelar</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+@section Styles {
+    <style>
+        .post-card {
+            background: #0b1220;
+            border-radius: 18px;
+            padding: 20px 25px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            color: #e5e7eb;
+        }
+    </style>
+}

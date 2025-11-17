@@ -1,0 +1,29 @@
+﻿@model BlogMvc.Models.Domain.Post
+
+<div class="post-card">
+    <h1 class="mb-3">Editar post</h1>
+
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label asp-for="Titulo" class="form-label text-light"></label>
+            <input asp-for="Titulo" class="form-control bg-dark text-light" />
+            <span asp-validation-for="Titulo" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Contenido" class="form-label text-light"></label>
+            <textarea asp-for="Contenido" rows="8" class="form-control bg-dark text-light"></textarea>
+            <span asp-validation-for="Contenido" class="text-danger"></span>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="Publicado" class="form-check-input" />
+            <label asp-for="Publicado" class="form-check-label text-light"></label>
+        </div>
+
+        <button type="submit" class="btn btn-primary rounded-pill px-4">Guardar cambios</button>
+        <a asp-action="Index" class="btn btn-secondary rounded-pill px-4">Cancelar</a>
+    </form>
+</div>

@@ -1,0 +1,184 @@
+﻿@model IEnumerable<BlogMvc.Models.Domain.Post>
+
+<div class="page-header-bar mb-4">
+    <div class="steps">
+        <span class="step active">Posts</span>
+        <span class="step">Crear</span>
+        <span class="step">Editar</span>
+        <span class="step">Eliminar</span>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success shadow-sm">
+        @TempData["Success"]
+    </div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="page-title mb-0">Mis publicaciones</h1>
+
+    <a asp-action="Create" class="btn btn-primary rounded-pill px-4">
+        + Nuevo post
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state-card">
+        <p class="mb-2">Todavía no tienes publicaciones.</p>
+        <a asp-action="Create" class="btn btn-outline-light btn-sm rounded-pill">
+            Crear mi primer post
+        </a>
+    </div>
+}
+else
+{
+    <div class="posts-scroll">
+        <div class="row flex-row flex-nowrap g-3">
+            @foreach (var p in Model)
+            {
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="post-card h-100">
+                        <div class="post-card-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-0">@p.Titulo</h5>
+                                <small class="text-muted">
+                                    @p.FechaCreacion.ToLocalTime().ToString("yyyy-MM-dd")
+                                </small>
+                            </div>
+                            <span class="badge @(p.Publicado ? "bg-success" : "bg-secondary")">
+                                @(p.Publicado ? "Publicado" : "Borrador")
+                            </span>
+                        </div>
+
+                        <div class="post-card-body mt-2">
+                            <p class="post-preview">
+                                @{
+                                    var texto = p.Contenido ?? "";
+                                    texto = texto.Length > 160 ? texto.Substring(0, 160) + "..." : texto;
+                                }
+                                @texto
+                            </p>
+                        </div>
+
+                        <div class="post-card-footer d-flex justify-content-between align-items-center mt-3">
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-outline-light">
+                                    Ver
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-outline-info">
+                                    Editar
+                                </a>
+                            </div>
+
+                            <form asp-action="Delete"
+                                  asp-route-id="@p.Id"
+                                  method="post"
+                                  class="d-inline"
+                                  onsubmit="return confirm('¿Seguro que quieres eliminar este post?');">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">
+                                    Eliminar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@section Styles {
+    <style>
+        body {
+            background: #020617; /* azul marino muy oscuro */
+        }
+
+        .page-header-bar {
+            background: #0f172a;
+            border-radius: 16px;
+            padding: 12px 18px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.7);
+        }
+
+        .steps {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .steps .step {
+            color: #94a3b8;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .steps .step.active {
+            color: #e5e7eb;
+            font-weight: 600;
+        }
+
+        .steps .step.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #38bdf8, #4f46e5);
+            border-radius: 999px;
+        }
+
+        .page-title {
+            color: #e5e7eb;
+        }
+
+        .posts-scroll {
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+
+        .posts-scroll::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .posts-scroll::-webkit-scrollbar-thumb {
+            background: #1d4ed8;
+            border-radius: 999px;
+        }
+
+        .post-card {
+            background: #0b1220;
+            border-radius: 18px;
+            padding: 16px 18px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            color: #e5e7eb;
+        }
+
+        .post-card-header h5 {
+            color: #e5e7eb;
+        }
+
+        .post-preview {
+            font-size: 0.93rem;
+            color: #cbd5f5;
+            margin-bottom: 0;
+        }
+
+        .post-card-footer .btn {
+            border-radius: 999px;
+        }
+
+        .empty-state-card {
+            background: #0b1220;
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            color: #e5e7eb;
+            border: 1px dashed rgba(148, 163, 184, 0.4);
+        }
+    </style>
+}
